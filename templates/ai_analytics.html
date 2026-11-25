@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Injury Analytics | FootStat Pro</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 40px; background: #f0f2f5; }
+        .risk-card { background: white; padding: 20px; border-radius: 12px; border-left: 10px solid #dc3545; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .safe-card { background: #d4edda; color: #155724; padding: 20px; border-radius: 12px; text-align: center; }
+        .btn-back { display: inline-block; margin-bottom: 20px; color: #007bff; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <a href="/" class="btn-back">&larr; Back to Command Center</a>
+    <h1>AI Injury Risk Analysis</h1>
+    <hr>
+
+    {% if risks %}
+        <p>The following players show patterns of <strong>High Intensity</strong> followed by <strong>High Soreness</strong>:</p>
+        {% for r in risks %}
+            <div class="risk-card">
+                <h2 style="margin: 0;">{{ r.name }}</h2>
+                <p><strong>Pattern:</strong> {{ r.reason }}</p>
+                <p><strong>Latest Soreness:</strong> {{ r.score }}/10</p>
+                <div style="background: #fff3cd; padding: 10px; border-radius: 5px; color: #856404;">
+                    <strong>AI Recommendation:</strong> Reduce training load by 50% for 24 hours.
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="safe-card">
+            <h3>✅ All Systems Nominal</h3>
+            <p>No high-risk fatigue patterns detected in the current roster.</p>
+        </div>
+    {% endif %}
+</body>
+</html>>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team Statistics</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; background: #f8f9fa; }
+        .stats-table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        th { background: #001f3f; color: white; padding: 15px; text-align: left; }
+        td { padding: 12px 15px; border-bottom: 1px solid #ddd; }
+        tr:hover { background-color: #f1f1f1; }
+        .btn-back { display: inline-block; text-decoration: none; color: #007bff; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <a href="/" class="btn-back">&larr; Back to Dashboard</a>
+            <h1 style="margin: 10px 0 0 0;">Team Performance Analytics</h1>
+        </div>
+        <a href="/add_performance" style="background: #28a745; color: white; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            + Add Match Data
+        </a>
+    </div>
+    <form action="/stats" method="GET" style="margin-bottom: 25px; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <label style="font-weight: bold; margin-right: 10px;">Season Overview:</label>
+        <select name="match_id" onchange="this.form.submit()" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.95em; cursor: pointer;">
+            <option value="all" {{ 'selected' if selected_match == 'all' }}>Full Season Totals</option>
+            {% for m in matches %}
+                <option value="{{ m.MatchID }}" {{ 'selected' if selected_match == m.MatchID|string }}>
+                    {{ m.MatchDate }} — vs {{ m.Opponent }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <table class="stats-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>Goals ⚽</th>
+                <th>Assists 🅰️</th>
+                <th>Yellow 🟨</th>
+                <th>Red 🟥</th>
+                <th>Offsides 🚩</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in stats %}
+            <tr>
+                <td>{{ s.jersey }}</td>
+                <td><strong>{{ s.name }}</strong></td>
+                <td style="font-weight: bold; color: #28a745;">{{ s.goals }}</td>
+                <td>{{ s.assists }}</td>
+                <td style="color: #ffc107; font-weight: bold;">{{ s.yellows }}</td>
+                <td style="color: #dc3545; font-weight: bold;">{{ s.reds }}</td>
+                <td>{{ s.offsides }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

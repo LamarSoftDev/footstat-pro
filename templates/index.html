@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<a href="{{ url_for('logout') }}" style="color: red;">Logout Manager</a>
+<head>
+    <meta charset="UTF-8">
+    <title>FootStat Pro | Command Center</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; margin: 0; padding: 40px; }
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px; }
+        .module-card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; transition: 0.3s; }
+        .module-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .btn { display: inline-block; background: #007bff; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; margin-top: 15px; font-weight: bold; }
+        .ai-badge { background: #6f42c1; color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.7em; vertical-align: middle; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>FootStat Pro <span style="font-weight: 300;">| Command Center</span></h1>
+        <p>Managing: <strong>LAMAR FC</strong></p>
+    </header>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px;">
+
+    <div style="background: white; padding: 20px; border-radius: 12px; border-bottom: 5px solid #007bff; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <h4 style="margin: 0; color: #666;">Total Players</h4>
+        <h2 style="margin: 10px 0; font-size: 2.5em;">{{ total }}</h2>
+    </div>
+
+    <div style="background: white; padding: 20px; border-radius: 12px; border-bottom: 5px solid #ffc107; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <h4 style="margin: 0; color: #666;">Team Avg Soreness</h4>
+        <h2 style="margin: 10px 0; font-size: 2.5em; color: {{ '#dc3545' if avg_soreness > 6 else '#333' }};">
+            {{ avg_soreness }}/10
+        </h2>
+    </div>
+
+    <div style="background: white; padding: 20px; border-radius: 12px; border-bottom: 5px solid #dc3545; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <h4 style="margin: 0; color: #666;">High Risk Alerts</h4>
+        <h2 style="margin: 10px 0; font-size: 2.5em; color: {{ '#dc3545' if risks > 0 else '#28a745' }};">
+            {{ risks }}
+        </h2>
+    </div>
+
+
+</div>
+    <div class="dashboard-grid">
+
+        <div class="module-card">
+            <h3>Team Roster</h3>
+            <p>Add teams, manage jerseys, and view player profiles.</p>
+            <a href="/roster" class="btn">Manage Players</a>
+            <br><a href="/add_team" style="font-size: 0.8em; color: #666;">+ Add New Team</a>
+        </div>
+
+        <div class="module-card" style="border-top: 5px solid #ff4757;">
+    <h3>Gameday Strategist <span class="ai-badge" style="background: #ff4757;">AI POWERED</span></h3>
+    <p>Get a recommended 18-man squad for a specific opponent.</p>
+
+    <form action="/ai_selection" method="POST" style="margin-top: 15px;">
+        <input type="text" name="opponent" placeholder="e.g. Real Madrid" required
+               style="padding: 10px; border-radius: 8px; border: 1px solid #ddd; width: 85%; margin-bottom: 10px;">
+        <button type="submit" class="btn" style="background: #ff4757; border: none; width: 90%; cursor: pointer;">
+            Generate Matchday 18 ✨
+        </button>
+    </form>
+</div>
+
+        <div class="module-card">
+            <h3>Medical Records</h3>
+            <p>Log check-ins, track soreness, and monitor injury status.</p>
+            <a href="/log_medical" class="btn" style="background: #28a745;">New Medical Entry</a>
+        </div>
+
+        <div class="module-card" style="border-top: 5px solid #6f42c1;">
+            <h3>Injury Prevention <span class="ai-badge">AI POWERED</span></h3>
+            <p>Analyzing training load vs. recovery scores.</p>
+            <a href="/ai_analytics" class="btn" style="background: #6f42c1;">Run Risk Analysis ✨</a>
+            <p style="font-size: 0.75em; color: #888; margin-top: 10px;">Powered by Gemini 1.5 Flash</p>
+        </div>
+
+        <div class="module-card">
+            <h3>Training Log</h3>
+            <p>Record daily workout intensity and duration for the team.</p>
+            <a href="/log_training" class="btn" style="background: #17a2b8;">Log Session</a>
+        </div>
+
+        <hr>
+
+    </div>
+    <div style="margin-top: 100px; padding-bottom: 40px; text-align: center;">
+    <hr style="border: 0; border-top: 1px solid #ddd; margin-bottom: 30px;">
+    <a href="/stats" style="padding: 15px 30px; background: #001f3f; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">
+        View Team Stats
+    </a>
+</div>
+
+</body>
+</html>

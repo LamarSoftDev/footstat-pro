@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Log Training Session | FootStat Pro</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; background: #f4f4f9; }
+        .form-box { background: white; padding: 30px; border-radius: 12px; max-width: 500px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin: auto; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { background: #6f42c1; color: white; border: none; padding: 12px; width: 100%; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>Log Training Session</h2>
+        <form action="/log_training" method="POST">
+            <label>Select Player:</label>
+            <select name="player_id">
+                {% for p in players %}
+                    <option value="{{ p.PlayerID }}">#{{ p.JerseyNumber }} - {{ p.FirstName }} {{ p.LastName }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Focus Area (e.g. Sprints, Weights, Drills):</label>
+            <input type="text" name="focus" required>
+
+            <label>Intensity Level (1-10):</label>
+            <input type="number" name="intensity" min="1" max="10" required>
+
+            <label>Duration (Minutes):</label>
+            <input type="number" name="duration" required>
+
+            <button type="submit">Save Training Data</button>
+        </form>
+        <br><a href="/" style="color: #666;">Cancel</a>
+    </div>
+</body>
+</html>

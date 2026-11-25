@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Medical Entry</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 40px; background: #f0f2f5; }
+        .form-card { background: white; padding: 30px; border-radius: 15px; max-width: 500px; margin: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        select, input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box; }
+        .btn-submit { background: #28a745; color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="form-card">
+        <h2>🏥 Log Medical Check</h2>
+        <form action="/log_medical" method="POST">
+            <label>Select Player:</label>
+            <select name="player_id" required>
+                <option value="" disabled>-- Choose Player --</option>
+                {% for p in players %}
+                     <option value="{{ p.PlayerID }}"
+                        {% if preselected_id == p.PlayerID %} selected {% endif %}>
+                         {{ p.FirstName }} {{ p.LastName }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Soreness Level (1-10):</label>
+            <input type="number" name="soreness" min="1" max="10" required>
+
+            <label>Status / Notes:</label>
+            <input type="text" name="status" placeholder="e.g. Fully Available" required>
+
+            <button type="submit" class="btn-submit">Save Medical Record</button>
+        </form>
+        <br>
+        <a href="/" style="color: #666; text-decoration: none;">&larr; Back to Dashboard</a>
+    </div>
+
+</body>
+</html>

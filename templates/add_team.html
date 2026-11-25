@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Team</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; background: #f4f4f9; }
+        .form-box { background: white; padding: 30px; border-radius: 12px; max-width: 400px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { background: #007bff; color: white; border: none; padding: 12px; width: 100%; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>Add Football Team</h2>
+        <form action="/add_team" method="POST">
+            <label>Team Name:</label>
+            <input type="text" name="team_name" placeholder="e.g. Georgia Southern Varsity" required>
+
+            <label>Home Stadium:</label>
+            <input type="text" name="stadium" placeholder="e.g. Paulson Stadium">
+
+            <button type="submit">Create Team</button>
+        </form>
+        <br><a href="/" style="color: #666; font-size: 0.9em;">Cancel and Go Back</a>
+    </div>
+</body>
+</html>

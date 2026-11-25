@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Match Performance</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; background: #f4f4f9; max-width: 500px; margin: auto; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ddd; }
+        button { background: #007bff; color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; cursor: pointer; font-size: 1em; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <a href="/stats" style="text-decoration: none; color: #007bff;">&larr; Back to Stats</a>
+    <h2>Log Match Stats</h2>
+
+    <form action="/add_performance" method="POST">
+        <div class="form-group">
+            <label>Select Match Date:</label>
+            <select name="match_id" required>
+            {% for m in matches %}
+            <option value="{{ m.MatchID }}">{{ m.MatchDate }} vs {{ m.Opponent }}</option>
+            {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Select Player:</label>
+            <select name="player_id" required>
+                {% for p in players %}
+                    <option value="{{ p.PlayerID }}">#{{ p.JerseyNumber }} - {{ p.FirstName }} {{ p.LastName }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Goals:</label>
+            <input type="number" name="goals" value="0" min="0">
+        </div>
+
+        <div class="form-group">
+            <label>Assists:</label>
+            <input type="number" name="assists" value="0" min="0">
+        </div>
+
+        <div class="form-group">
+            <label>Yellow Cards:</label>
+            <input type="number" name="yellows" value="0" min="0" max="2">
+        </div>
+
+        <div class="form-group">
+            <label>Red Cards:</label>
+            <input type="number" name="reds" value="0" min="0" max="1">
+        </div>
+
+        <div class="form-group">
+            <label>Offsides:</label>
+            <input type="number" name="offsides" value="0" min="0">
+        </div>
+
+        <button type="submit">Save Match Stats</button>
+    </form>
+</body>
+</html>

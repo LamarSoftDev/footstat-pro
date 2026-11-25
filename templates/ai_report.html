@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Scout: {{ player.FirstName }}</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 40px; background: #f4f4f9; }
+        .ai-card { background: white; padding: 35px; border-radius: 15px; border-left: 8px solid #6c5ce7; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .player-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .report-text { line-height: 1.8; color: #2d3436; white-space: pre-wrap; font-size: 1.1em; }
+        .back-btn { text-decoration: none; color: #6c5ce7; font-weight: bold; margin-bottom: 20px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <a href="/player/{{ player.PlayerID }}" class="back-btn">&larr; Back to Profile</a>
+
+    <div class="ai-card">
+        <div class="player-header">
+            <h1 style="margin: 0;">✨ Individual Performance Scout</h1>
+        </div>
+        <h3 style="color: #636e72;">Analysis for {{ player.FirstName }} {{ player.LastName }} (#{{ player.JerseyNumber }})</h3>
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+        <div class="report-text">{{ report }}</div>
+    </div>
+</body>
+</html>

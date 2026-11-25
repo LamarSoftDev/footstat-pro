@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Athlete Profile: {{ player.FirstName }}</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; background: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .btn { padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; border: none; }
+        .edit-link { color: #007bff; text-decoration: none; font-size: 0.9em; font-weight: bold; }
+        .edit-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <a href="/roster" style="color: #007bff; text-decoration: none;">&larr; Back to Roster</a>
+
+    <h1 style="margin-top: 20px;">{{ player.FirstName }} {{ player.LastName }} <span style="color: #666;">(#{{ player.JerseyNumber }})</span></h1>
+    <p style="font-size: 1.2em; color: #555;">Position: {{ player.Position }}</p>
+
+    <div class="card" style="border-left: 10px solid {{ '#dc3545' if player.Availability == 'Injured' else '#28a745' }};">
+        <h3>Availability: <strong>{{ player.Availability }}</strong></h3>
+        <form action="{{ url_for('toggle_status', player_id=player.PlayerID) }}" method="POST">
+            <button type="submit" class="btn" style="background: {{ '#28a745' if player.Availability == 'Injured' else '#dc3545' }}; color: white;">
+                Set as {{ 'Active' if player.Availability == 'Injured' else 'Injured' }}
+            </button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <h3>Latest Medical Assessment</h3>
+            {% if medical %}
+                <a href="/edit_medical/{{ medical.RecordID }}" class="edit-link">Edit Assessment ✎</a>
+            {% endif %}
+        </div>
+
+        {% if medical %}
+            <p><strong>Soreness Score:</strong> {{ medical.MuscleSorenessScore }}/10</p>
+            <p><strong>Status/Notes:</strong> {{ medical.InjuryStatus or 'No notes provided.' }}</p>
+            <p style="color: #888; font-size: 0.85em;">Last updated: {{ medical.DateOfCheck }}</p>
+        {% else %}
+            <p>No medical records found for this player.</p>
+            <a href="{{ url_for('log_medical', p_id=player.PlayerID) }}" class="edit-link">+ Create First Entry</a>        {% endif %}
+
+</body>
+</html>

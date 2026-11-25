@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team Roster</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; background: #f4f4f9; }
+
+        /* Your Flexbox Card Style */
+        .player-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            background: white;
+            text-decoration: none;
+            color: #333;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+        .player-link:hover {
+            background: #fdfdfd;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+        }
+
+        .status-badge {
+            color: white;
+            padding: 6px 14px;
+            border-radius: 25px;
+            font-size: 0.75em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .jersey-num { color: #007bff; font-weight: 800; margin-right: 12px; font-size: 1.1em; }
+        .pos-tag { color: #888; font-size: 0.85em; margin-left: 10px; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div style="margin-bottom: 25px; display: flex; align-items: center; justify-content: space-between;">
+        <a href="/" style="text-decoration: none; color: #007bff; font-weight: bold;">&larr; Command Center</a>
+
+        <form action="/roster" method="GET" style="display: flex; gap: 10px; width: 60%;">
+            <input type="text" name="search" placeholder="Search by name or #"
+                   style="flex-grow: 1; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+            <button type="submit" style="background: #007bff; color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer;">
+                Search
+            </button>
+            <a href="/roster" style="text-decoration: none; color: #999; font-size: 0.8em; margin-top: 10px;">Clear</a>
+        </form>
+    </div>
+
+    <h1 style="letter-spacing: -1px; color: #001f3f;">LAMAR FC SQUAD</h1>
+    <hr style="border: 0; border-top: 2px solid #eee; margin-bottom: 30px;">
+
+    {% for p in players %}
+        <a href="{{ url_for('player_detail', player_id=p.PlayerID) }}" class="player-link">
+            <div>
+                <span class="jersey-num">#{{ p.JerseyNumber }}</span>
+                <span style="font-size: 1.1em; font-weight: 500;">{{ p.FirstName }} {{ p.LastName }}</span>
+                <span class="pos-tag">{{ p.Position }}</span>
+            </div>
+
+            <span class="status-badge" style="background-color: {{ '#dc3545' if p.Availability == 'Injured' else '#28a745' }};">
+                {{ p.Availability or 'Active' }}
+            </span>
+        </a>
+    {% else %}
+        <div style="text-align: center; padding: 50px; color: #666;">
+            <p>No players found in the database.</p>
+        </div>
+    {% endfor %}
+</body>
+</html>

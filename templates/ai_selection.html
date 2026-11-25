@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matchday Strategist: {{ opponent }}</title>
+    <style>
+        :root { --atleti-red: #ff4757; --pitch-green: #2ecc71; --dark-bg: #2d3436; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; background: var(--dark-bg); color: white; margin: 0; }
+
+        .strategy-container { display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; max-width: 1200px; margin: 0 auto; }
+
+        .pitch-card { background: white; color: #2d3436; padding: 30px; border-radius: 20px; border-top: 10px solid var(--atleti-red); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+
+        /* The Football Pitch Visual */
+        .football-pitch {
+            background: var(--pitch-green);
+            height: 300px;
+            border-radius: 10px;
+            position: relative;
+            margin: 20px 0;
+            border: 3px solid rgba(255,255,255,0.5);
+            display: flex; flex-direction: column; justify-content: space-around; align-items: center;
+        }
+        .pitch-line { position: absolute; width: 100%; height: 2px; background: rgba(255,255,255,0.3); top: 50%; }
+        .center-circle { position: absolute; width: 60px; height: 60px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; top: calc(50% - 30px); }
+
+        .report-section { background: #f1f2f6; padding: 20px; border-radius: 10px; color: #2d3436; margin-bottom: 20px; border-left: 5px solid var(--atleti-red); }
+        .report-content { line-height: 1.6; white-space: pre-wrap; font-family: 'Consolas', monospace; font-size: 0.95em; }
+
+        .back-link { color: var(--atleti-red); text-decoration: none; font-weight: bold; font-size: 1.1em; transition: 0.3s; }
+        .back-link:hover { opacity: 0.7; }
+        .badge { background: var(--atleti-red); color: white; padding: 4px 10px; border-radius: 5px; font-size: 0.7em; vertical-align: middle; }
+    </style>
+</head>
+<body>
+    <div style="max-width: 1200px; margin: 0 auto 20px auto;">
+        <a href="/" class="back-link">&larr; Return to Command Center</a>
+    </div>
+
+    <div class="strategy-container">
+        <div class="pitch-card">
+            <h1 style="margin: 0;">⚔️ Matchday 18 Selection <span class="badge">AI LIVE</span></h1>
+            <p style="color: #636e72;">Opposition Analysis: <strong>{{ opponent }}</strong></p>
+
+            <div class="football-pitch">
+                <div class="pitch-line"></div>
+                <div class="center-circle"></div>
+                <div style="color: white; font-weight: bold; z-index: 1;">[ STARTING XI AREA ]</div>
+            </div>
+
+            <div class="report-section">
+                <h3 style="margin-top:0;">📋 Selected Roster</h3>
+                <div class="report-content">{{ report }}</div>
+            </div>
+        </div>
+
+        <div>
+            <div class="report-section" style="background: #dfe6e9; border-left-color: #0984e3;">
+                <h3 style="margin-top:0;">🧠 Tactical Summary (2026)</h3>
+                <p style="font-size: 0.9em; color: #2d3436;">
+                    The AI has analyzed <strong>{{ opponent }}</strong>'s recent 2026 form.
+                    Expect a focus on countering their <strong>box midfield</strong> and <strong>high-intensity press</strong>.
+                </p>
+            </div>
+
+            <div class="report-section" style="background: #2d3436; color: white; border-left-color: #fab1a0;">
+                <h3 style="margin-top:0; color: #fab1a0;">⚽ Key Matchup</h3>
+                <p style="font-size: 0.9em;">
+                    Ensure your Midfielders are maintaining tight horizontal gaps to prevent vertical progressive passes.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
