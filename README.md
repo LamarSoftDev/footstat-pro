@@ -43,3 +43,63 @@ footstat-pro/
 ├── run.py                  # Application entry point
 ├── requirements.txt        # Python dependencies
 └── .env.example            # Environment variable template
+```
+
+## Technology Stack
+
+- **Backend:** Python, Flask, Flask-SQLAlchemy, Flask-Login
+- **Database:** MariaDB / MySQL
+- **AI Integration:** Google Gemini API (`gemini-2.5-flash`)
+- **Frontend:** HTML5, CSS3, JavaScript, Jinja2
+- **Infrastructure:** Docker, Portainer, Nginx Proxy Manager
+
+## Local Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone [https://github.com/LamarSoftDev/footstat-pro.git](https://github.com/LamarSoftDev/footstat-pro.git)
+   cd footstat-pro
+   ```
+
+2. **Create and activate a virtual environment**
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate   # On Windows: .venv\Scripts\activate
+   ```
+
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Configure environment variables**
+   ```bash
+   cp .env.example .env
+   ```
+   Update `.env` with your `GEMINI_API_KEY`, `SECRET_KEY`, and `DATABASE_URL`.
+
+5. **Run the application**
+   ```bash
+   python run.py
+   ```
+
+## Screenshots
+
+| Command Center | Squad Dashboard |
+| :---: | :---: |
+| ![Command Center](docs/screenshots/Command%20Center.png) | ![Squad Dashboard](docs/screenshots/Squad%20Dashboard.png) |
+
+| Log Training Session | Log Medical Check |
+| :---: | :---: |
+| ![Log Training Session](docs/screenshots/Log%20Training%20Session.png) | ![Log Medical Check](docs/screenshots/Log%20Medical%20Check.png) |
+
+## Status
+
+Active development and enhancement.
+
+## Author
+
+**Greg Lamar**  
+Software Engineer | IT Support Specialist  
+- GitHub: [@LamarSoftDev](https://github.com/LamarSoftDev)
+- LinkedIn: [linkedin.com/in/lamarjr11](https://linkedin.com/in/lamarjr11)
