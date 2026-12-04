@@ -1,18 +1,19 @@
 # FootStat Pro ⚽
 
-Full-stack football analytics, roster management, and AI-powered scouting platform built with **Flask**, **SQLAlchemy**, **MariaDB/MySQL**, and the **Google Gemini API**.
+Full-stack sports analytics and scouting platform built with **Flask**, **SQLAlchemy**, **MariaDB**, **Docker**, and **Google Gemini AI**.
 
 ## Overview
 
-FootStat Pro centralizes player performance metrics, training logs, medical/injury tracking, and automated AI scouting evaluations into a single web application designed for coaches, analysts, and technical staff.
+FootStat Pro helps coaches, scouts, and team managers evaluate player performance through centralized roster management, match statistics, injury tracking, and automated AI scouting evaluations.
 
 ## Key Features
 
 - **Role-Based Authentication:** Secure user login and session management via Flask-Login.
 - **Roster & Team Management:** Create teams, manage player profiles, and track squad availability.
-- **Performance & Training Logs:** Record match statistics, training sessions, and player workload/soreness metrics.
+- **Match & Training Analytics:** Record match statistics, training sessions, and player workload metrics.
 - **Medical & Injury Tracking:** Log and update player injury status, recovery timelines, and risk indicators.
-- **AI Scouting & Analytics (Google Gemini):** Generate automated player evaluations, performance insights, and custom scouting reports.
+- **AI Scouting Reports (Google Gemini):** Generate automated player evaluations, performance insights, and custom scouting reports.
+- **Containerized Deployment:** Production-ready deployment behind Nginx Proxy Manager and Portainer.
 
 ## Architecture & Project Structure
 
